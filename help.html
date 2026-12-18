@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Help Desk | Gandhi Global Business Studies</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    :root {
+      --navy-dark: #10324f;
+      --navy-card: #1b4367;
+      --sky-blue: #1992d4;
+      --sky-blue-hover: #147bb5;
+      --bg-gray: #eef2f6;
+      --border-color: #dce3ea;
+      --text-dark: #1e293b;
+      --text-muted: #64748b;
+      --maroon: #b91c1c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-gray);
+      color: var(--text-dark);
+      min-height: 100vh;
+    }
+
+    /* Top Header Bar (Matches academic.html & fee.html) */
+    .top-navbar {
+      background-color: #ffffff;
+      height: 58px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .dashboard-btn {
+      background-color: var(--sky-blue);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s;
+    }
+
+    .dashboard-btn:hover {
+      background-color: var(--sky-blue-hover);
+    }
+
+    .college-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .college-logo-img {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid #e2e8f0;
+    }
+
+    .college-title {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .college-title strong {
+      font-size: 13.5px;
+      color: #0b2239;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .college-title span {
+      font-size: 10.5px;
+      color: var(--maroon);
+      font-weight: 700;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-student-info {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #334155;
+      letter-spacing: 0.2px;
+    }
+
+    .nav-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid #cbd5e1;
+    }
+
+    /* Main Container */
+    .page-wrapper {
+      max-width: 1380px;
+      margin: 16px auto;
+      padding: 0 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Dark Navy Hero Banner */
+    .hero-banner {
+      background: linear-gradient(90deg, #0d2c48 0%, #15426b 100%);
+      color: #ffffff;
+      border-radius: 6px;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      box-shadow: 0 2px 6px rgba(13, 44, 72, 0.15);
+    }
+
+    .hero-left h1 {
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 11.5px;
+      color: #cbd5e1;
+    }
+
+    .hero-meta span strong {
+      color: #ffffff;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stat-box {
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 5px;
+      padding: 10px 16px;
+      text-align: center;
+      min-width: 112px;
+    }
+
+    .stat-box .stat-value {
+      font-size: 17px;
+      font-weight: 700;
+      color: #38bdf8;
+      margin-bottom: 2px;
+    }
+
+    .stat-box.open .stat-value {
+      color: #fbbf24;
+    }
+
+    .stat-box.resolved .stat-value {
+      color: #4ade80;
+    }
+
+    .stat-box .stat-label {
+      font-size: 10px;
+      color: #e2e8f0;
+      font-weight: 500;
+    }
+
+    /* Sub-Navigation Tab Bar */
+    .tab-bar {
+      background-color: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 5px;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s;
+    }
+
+    .tab-btn:hover {
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+
+    .tab-btn.active {
+      background-color: var(--sky-blue);
+      color: #ffffff;
+    }
+
+    /* Content Card */
+    .content-card {
+      background-color: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 5px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .card-header {
+      background-color: var(--sky-blue);
+      color: #ffffff;
+      padding: 9px 16px;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Raise Ticket Form Grid */
+    .ticket-form {
+      padding: 18px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 8px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      font-size: 12.5px;
+      color: #1e293b;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--sky-blue);
+    }
+
+    .form-group input[readonly] {
+      background-color: #f8fafc;
+      color: #475569;
+    }
+
+    .form-actions {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    /* Table Styles */
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+    }
+
+    th {
+      background-color: #f8fafc;
+      color: #334155;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-align: left;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    td {
+      padding: 13px 16px;
+      font-size: 12px;
+      color: #1e293b;
+      border-bottom: 1px solid #edf2f7;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover {
+      background-color: #f8fafc;
+    }
+
+    .ticket-id {
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .badge-resolved {
+      background-color: #e0f2fe;
+      color: #0284c7;
+    }
+
+    .badge-open {
+      background-color: #fef3c7;
+      color: #d97706;
+    }
+
+    .badge-progress {
+      background-color: #ede9fe;
+      color: #6d28d9;
+    }
+
+    /* Buttons */
+    .action-btn {
+      background-color: var(--navy-dark);
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      padding: 7px 14px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s;
+    }
+
+    .action-btn:hover {
+      background-color: #1e4b73;
+    }
+
+    .action-btn.primary {
+      background-color: var(--sky-blue);
+    }
+
+    .action-btn.primary:hover {
+      background-color: var(--sky-blue-hover);
+    }
+
+    /* Department Directory Grid */
+    .dept-grid {
+      padding: 16px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .dept-box {
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--sky-blue);
+      border-radius: 4px;
+      padding: 14px;
+      background-color: #f8fafc;
+    }
+
+    .dept-box h3 {
+      font-size: 13px;
+      color: var(--navy-dark);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .dept-box p {
+      font-size: 11.5px;
+      color: #475569;
+      line-height: 1.5;
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .faq-item {
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      background: #f8fafc;
+      border: none;
+      padding: 11px 14px;
+      text-align: left;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #1e293b;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 11px 14px;
+      font-size: 12px;
+      color: #475569;
+      background: #ffffff;
+      border-top: 1px solid #edf2f7;
+      line-height: 1.55;
+    }
+
+    /* Tab Panes */
+    .tab-pane {
+      display: none;
+    }
+
+    .tab-pane.active {
+      display: block;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 16px;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 460px;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-top {
+      background-color: var(--navy-dark);
+      color: #ffffff;
+      padding: 12px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-body {
+      padding: 16px;
+      font-size: 12.5px;
+      color: #334155;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .modal-bottom {
+      background-color: #f8fafc;
+      padding: 10px 16px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .dept-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 820px) {
+      .hero-banner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .nav-student-info {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .ticket-form {
+        grid-template-columns: 1fr;
+      }
+      .dept-grid {
+        grid-template-columns: 1fr;
+      }
+      .college-title strong {
+        font-size: 11.5px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="top-navbar">
+    <div class="nav-left">
+      <a href="index.html" class="dashboard-btn">
+        <i class="fa-solid fa-arrow-left"></i> Dashboard
+      </a>
+      <a href="index.html" class="college-brand">
+        <img
+          src="logo.png"
+          alt="Gandhi Global Business Studies Logo"
+          class="college-logo-img"
+          onerror="this.style.display='none'; document.getElementById('ggbsFallbackSvg').style.display='block';"
+        />
+        <svg id="ggbsFallbackSvg" style="display:none; width:42px; height:42px; flex-shrink:0;" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="47" fill="#ffffff" stroke="#081d38" stroke-width="4"/>
+          <path d="M50,18 A32,32 0 1,0 82,50 L62,50 L62,58 L72,58 A22,22 0 1,1 50,28 Z" fill="#f59e0b"/>
+          <circle cx="50" cy="50" r="21" fill="#0ea5e9"/>
+          <ellipse cx="50" cy="50" rx="10" ry="20" fill="none" stroke="#ffffff" stroke-width="2"/>
+          <line x1="30" y1="50" x2="70" y2="50" stroke="#ffffff" stroke-width="2"/>
+        </svg>
+        <div class="college-title">
+          <strong>GANDHI GLOBAL BUSINESS STUDIES</strong>
+          <span>Golanthara, Berhampur, Ganjam</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="nav-right">
+      <span class="nav-student-info">GOURAB KUMAR KHOSLA (25P/BCA/089)</span>
+      <img
+        src="student.png"
+        alt="Student Avatar"
+        class="nav-avatar"
+      />
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="page-wrapper">
+    <!-- Dark Navy Banner -->
+    <section class="hero-banner">
+      <div class="hero-left">
+        <h1>Student Help Desk &amp; Grievance Portal — BCA</h1>
+        <div class="hero-meta">
+          <span><strong>Student:</strong> Gourab Kumar Khosla</span>
+          <span><strong>College Roll No.:</strong> 25P/BCA/089</span>
+          <span><strong>Semester:</strong> 2nd Semester</span>
+          <span><strong>Section:</strong> SECTION - M</span>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="stat-value" id="totalTickets">3</div>
+          <div class="stat-label">Total Tickets</div>
+        </div>
+        <div class="stat-box open">
+          <div class="stat-value" id="openTickets">1</div>
+          <div class="stat-label">Open / Active</div>
+        </div>
+        <div class="stat-box resolved">
+          <div class="stat-value" id="resolvedTickets">2</div>
+          <div class="stat-label">Resolved</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sub-Navigation Tabs -->
+    <nav class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab('raise', this)">
+        <i class="fa-solid fa-headset"></i> Raise New Ticket
+      </button>
+      <button class="tab-btn" onclick="switchTab('tickets', this)">
+        <i class="fa-solid fa-ticket"></i> My Support Tickets
+      </button>
+      <button class="tab-btn" onclick="switchTab('directory', this)">
+        <i class="fa-solid fa-phone-volume"></i> Department Contacts
+      </button>
+      <button class="tab-btn" onclick="switchTab('faq', this)">
+        <i class="fa-solid fa-circle-question"></i> Student FAQs
+      </button>
+    </nav>
+
+    <!-- Tab 1: Raise New Ticket -->
+    <section id="tab-raise" class="tab-pane active">
+      <div class="content-card">
+        <div class="card-header">
+          <span>Submit a Support Request or Academic Query</span>
+          <span>Response SLA: Within 24 Working Hours</span>
+        </div>
+
+        <form class="ticket-form" id="ticketForm">
+          <div class="form-group">
+            <label>Student Name &amp; Roll No.</label>
+            <input type="text" value="GOURAB KUMAR KHOSLA (25P/BCA/089)" readonly />
+          </div>
+
+          <div class="form-group">
+            <label>Registered Email / Contact</label>
+            <input type="text" value="gouravkhosla52@gmail.com | 6370107565" readonly />
+          </div>
+
+          <div class="form-group">
+            <label for="ticketCategory">Department / Category *</label>
+            <select id="ticketCategory" required>
+              <option value="Academic & Attendance">Academic &amp; Attendance</option>
+              <option value="Fee & Accounts">Fee &amp; Accounts</option>
+              <option value="Examination & Admit Card">Examination &amp; Admit Card</option>
+              <option value="ERP / Portal Technical Issue">ERP / Portal Technical Issue</option>
+              <option value="Library & Lab Access">Library &amp; Lab Access</option>
+              <option value="Hostel & Transport">Hostel &amp; Transport</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="ticketPriority">Priority Level *</label>
+            <select id="ticketPriority" required>
+              <option value="Normal">Normal</option>
+              <option value="High">High (Urgent Academic / Exam)</option>
+              <option value="Low">Low (General Inquiry)</option>
+            </select>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="ticketSubject">Subject *</label>
+            <input
+              type="text"
+              id="ticketSubject"
+              placeholder="e.g., Request for DBMS Lab attendance correction for 10/12/2026"
+              required
+            />
+          </div>
+
+          <div class="form-group full-width">
+            <label for="ticketDescription">Detailed Description *</label>
+            <textarea
+              id="ticketDescription"
+              rows="4"
+              placeholder="Describe your issue clearly with dates, subject code (e.g., BCA-202), or receipt reference..."
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="reset" class="action-btn" style="background:#64748b;">Clear</button>
+            <button type="submit" class="action-btn primary">
+              <i class="fa-solid fa-paper-plane"></i> Submit Ticket
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Tab 2: My Support Tickets -->
+    <section id="tab-tickets" class="tab-pane">
+      <div class="content-card">
+        <div class="card-header">
+          <span>Submitted Help Desk Tickets</span>
+          <span>Academic Session: 2026</span>
+        </div>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Ticket ID</th>
+                <th>Category</th>
+                <th>Subject</th>
+                <th>Submitted Date</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="ticketTableBody">
+              <tr data-status="open">
+                <td class="ticket-id">TKT-2026-109</td>
+                <td>Academic &amp; Attendance</td>
+                <td>Attendance sync query for BCA-202 (DBMS)</td>
+                <td>14/12/2026</td>
+                <td><span class="badge badge-open">In Review</span></td>
+                <td>
+                  <button
+                    class="action-btn"
+                    onclick="viewTicket('TKT-2026-109', 'Academic & Attendance', 'Attendance sync query for BCA-202 (DBMS)', 'In Review', 'Assigned to Prof. Chittaranjan & BCA Academic Cell for biometric verification.')"
+                  >
+                    <i class="fa-solid fa-eye"></i> View Details
+                  </button>
+                </td>
+              </tr>
+
+              <tr data-status="resolved">
+                <td class="ticket-id">TKT-2026-084</td>
+                <td>Fee &amp; Accounts</td>
+                <td>Receipt verification for 2nd Sem Lab &amp; Library Fee</td>
+                <td>25/07/2026</td>
+                <td><span class="badge badge-resolved">Resolved</span></td>
+                <td>
+                  <button
+                    class="action-btn"
+                    onclick="viewTicket('TKT-2026-084', 'Fee & Accounts', 'Receipt verification for 2nd Sem Lab & Library Fee', 'Resolved', 'Payment reconciled under Receipt GGBS/2026/0284. No balance due on Lab/Library head.')"
+                  >
+                    <i class="fa-solid fa-eye"></i> View Details
+                  </button>
+                </td>
+              </tr>
+
+              <tr data-status="resolved">
+                <td class="ticket-id">TKT-2026-041</td>
+                <td>ERP / Portal Technical Issue</td>
+                <td>Profile Roll No. 25P/BCA/089 &amp; Section M mapping</td>
+                <td>10/07/2026</td>
+                <td><span class="badge badge-resolved">Resolved</span></td>
+                <td>
+                  <button
+                    class="action-btn"
+                    onclick="viewTicket('TKT-2026-041', 'ERP / Portal Technical Issue', 'Profile Roll No. 25P/BCA/089 & Section M mapping', 'Resolved', 'Student ERP profile updated to BCA 2nd Semester, Section - M.')"
+                  >
+                    <i class="fa-solid fa-eye"></i> View Details
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Department Contacts -->
+    <section id="tab-directory" class="tab-pane">
+      <div class="content-card">
+        <div class="card-header">
+          <span>GGBS Campus Support Directory</span>
+          <span>Mon – Sat | 9:30 AM – 5:00 PM</span>
+        </div>
+
+        <div class="dept-grid">
+          <div class="dept-box">
+            <h3><i class="fa-solid fa-graduation-cap"></i> BCA Academic Cell</h3>
+            <p><strong>Email:</strong> academics.bca@ggbs.edu.in</p>
+            <p><strong>Desk:</strong> Academic Block, Room 104</p>
+            <p>Timetable, syllabus, faculty allocation &amp; attendance queries.</p>
+          </div>
+
+          <div class="dept-box">
+            <h3><i class="fa-solid fa-indian-rupee-sign"></i> Accounts &amp; Fee Counter</h3>
+            <p><strong>Email:</strong> accounts@ggbs.edu.in</p>
+            <p><strong>Desk:</strong> Admin Block, Ground Floor</p>
+            <p>Semester fee receipts, online payment reconciliation &amp; scholarships.</p>
+          </div>
+
+          <div class="dept-box">
+            <h3><i class="fa-solid fa-file-pen"></i> Examination Cell</h3>
+            <p><strong>Email:</strong> examcell@ggbs.edu.in</p>
+            <p><strong>Desk:</strong> Admin Block, Room 202</p>
+            <p>ERP exam forms, internal marks, admit cards &amp; semester results.</p>
+          </div>
+
+          <div class="dept-box">
+            <h3><i class="fa-solid fa-laptop-code"></i> ERP &amp; IT Support</h3>
+            <p><strong>Email:</strong> erpsupport@ggbs.edu.in</p>
+            <p><strong>Desk:</strong> Computer Center Lab-1</p>
+            <p>Student login resets, profile corrections &amp; portal bugs.</p>
+          </div>
+
+          <div class="dept-box">
+            <h3><i class="fa-solid fa-book"></i> Central Library &amp; OPAC</h3>
+            <p><strong>Email:</strong> library@ggbs.edu.in</p>
+            <p><strong>Desk:</strong> Knowledge Resource Center</p>
+            <p>Book issue/return, digital library access &amp; lab manuals.</p>
+          </div>
+
+          <div class="dept-box">
+            <h3><i class="fa-solid fa-briefcase"></i> Training &amp; Placement</h3>
+            <p><strong>Email:</strong> placement@ggbs.edu.in</p>
+            <p><strong>Desk:</strong> Placement Cell, 2nd Floor</p>
+            <p>Internships, campus drives &amp; technical workshops.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 4: Student FAQs -->
+    <section id="tab-faq" class="tab-pane">
+      <div class="content-card">
+        <div class="card-header">
+          <span>Frequently Asked Questions</span>
+          <span>Quick Self-Help</span>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              <span>1. What is the minimum attendance required before semester examinations?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              Students must maintain at least 75% aggregate attendance across theory and practical subjects (BCA-201 to BCA-206P) to be eligible for ERP Examination Form verification.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              <span>2. How long does it take for an online fee payment to reflect in the Fee Portal?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              UPI and Net Banking payments update immediately. If an amount is debited but still shows Pending, raise a ticket under <strong>Fee &amp; Accounts</strong> with your transaction reference number.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFaq(this)">
+              <span>3. How do I update my mobile number or email on the student profile?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              Click <strong>Update Contact Information</strong> on the main Student Dashboard sidebar or submit a ticket under <strong>ERP / Portal Technical Issue</strong>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Ticket Details Modal -->
+  <div class="modal-overlay" id="ticketModal">
+    <div class="modal-card">
+      <div class="modal-top">
+        <span id="modalTicketTitle">Ticket Details</span>
+        <span style="cursor:pointer;" onclick="closeTicketModal()">&times;</span>
+      </div>
+      <div class="modal-body" id="modalTicketBody"></div>
+      <div class="modal-bottom">
+        <button class="action-btn" onclick="closeTicketModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function switchTab(tabName, btn) {
+      document.querySelectorAll(".tab-pane").forEach((pane) => pane.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      document.getElementById("tab-" + tabName).classList.add("active");
+      btn.classList.add("active");
+    }
+
+    // Handle new ticket submission
+    document.getElementById("ticketForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const category = document.getElementById("ticketCategory").value;
+      const priority = document.getElementById("ticketPriority").value;
+      const subject = document.getElementById("ticketSubject").value.trim();
+      const description = document.getElementById("ticketDescription").value.trim();
+      const ticketId = "TKT-2026-" + Math.floor(110 + Math.random() * 889);
+
+      const tbody = document.getElementById("ticketTableBody");
+      const newRow = document.createElement("tr");
+      newRow.setAttribute("data-status", "open");
+      newRow.innerHTML = `
+        <td class="ticket-id">${ticketId}</td>
+        <td>${category}</td>
+        <td>${subject}</td>
+        <td>15/12/2026</td>
+        <td><span class="badge badge-open">Open (${priority})</span></td>
+        <td>
+          <button class="action-btn" onclick="viewTicket('${ticketId}', '${category.replace(/'/g, "\\'")}', '${subject.replace(/'/g, "\\'")}', 'Open (${priority})', '${description.replace(/'/g, "\\'")}')">
+            <i class="fa-solid fa-eye"></i> View Details
+          </button>
+        </td>
+      `;
+      tbody.prepend(newRow);
+
+      // Update counters
+      const totalEl = document.getElementById("totalTickets");
+      const openEl = document.getElementById("openTickets");
+      totalEl.textContent = parseInt(totalEl.textContent, 10) + 1;
+      openEl.textContent = parseInt(openEl.textContent, 10) + 1;
+
+      this.reset();
+      alert(`Support Ticket ${ticketId} submitted successfully!`);
+
+      // Switch directly to My Support Tickets tab
+      const ticketsTabBtn = document.querySelectorAll(".tab-btn")[1];
+      switchTab("tickets", ticketsTabBtn);
+    });
+
+    function viewTicket(id, category, subject, status, remarks) {
+      document.getElementById("modalTicketTitle").textContent = `${id} — ${status}`;
+      document.getElementById("modalTicketBody").innerHTML = `
+        <p><strong>Student:</strong> GOURAB KUMAR KHOSLA (25P/BCA/089)</p>
+        <p><strong>Department:</strong> ${category}</p>
+        <p><strong>Subject:</strong> ${subject}</p>
+        <p><strong>Status &amp; Remarks:</strong> ${remarks}</p>
+      `;
+      document.getElementById("ticketModal").style.display = "flex";
+    }
+
+    function closeTicketModal() {
+      document.getElementById("ticketModal").style.display = "none";
+    }
+
+    function toggleFaq(btn) {
+      const answer = btn.nextElementSibling;
+      const isOpen = answer.style.display === "block";
+      answer.style.display = isOpen ? "none" : "block";
+    }
+  </script>
+</body>
+</html>

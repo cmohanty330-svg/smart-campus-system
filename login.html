@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> Gandhi Global Business Studies</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      /* Campus building background with dark overlay matching your screenshot */
+      background: 
+        linear-gradient(rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.65)),
+        url('https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+    }
+
+    /* Glassmorphism Card */
+    .login-card {
+      width: 100%;
+      max-width: 430px;
+      padding: 38px 34px 28px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+      color: #ffffff;
+      text-align: center;
+    }
+
+    /* College Logo */
+    .logo-wrapper {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: #ffffff;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+    }
+
+    .logo-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .college-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      margin-bottom: 4px;
+    }
+
+    .college-subtitle {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 20px;
+    }
+
+    .welcome-text {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+
+    /* Form Styling */
+    .form-group {
+      text-align: left;
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 500;
+      margin-bottom: 7px;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-size: 0.92rem;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .form-control::placeholder {
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .form-control:focus {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: #60a5fa;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+    }
+
+    /* Password Show/Hide Button */
+    .toggle-password {
+      position: absolute;
+      right: 12px;
+      background: none;
+      border: none;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+
+    .toggle-password:hover {
+      color: #ffffff;
+    }
+
+    /* Options Row */
+    .options-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      margin: 14px 0 22px;
+    }
+
+    .remember-me {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .remember-me input[type="checkbox"] {
+      accent-color: #2563eb;
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .forgot-link {
+      color: rgba(255, 255, 255, 0.9);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .forgot-link:hover {
+      color: #93c5fd;
+      text-decoration: underline;
+    }
+
+    /* Submit Button */
+    .btn-login {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+    }
+
+    .btn-login:hover {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      transform: translateY(-1px);
+    }
+
+    .btn-login:active {
+      transform: translateY(0);
+    }
+
+    /* Status / Error Banner */
+    .status-msg {
+      margin-top: 14px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      display: none;
+    }
+
+    .status-msg.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.25);
+      border: 1px solid rgba(248, 113, 113, 0.6);
+      color: #fecaca;
+    }
+
+    .status-msg.success {
+      display: block;
+      background: rgba(34, 197, 94, 0.25);
+      border: 1px solid rgba(74, 222, 128, 0.6);
+      color: #bbf7d0;
+    }
+
+    .footer-copy {
+      margin-top: 22px;
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    @media (max-width: 480px) {
+      .login-card {
+        padding: 30px 22px 24px;
+      }
+      .college-title {
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-card">
+    <!-- Replace src with your local logo file path (e.g., logo.png) -->
+    <div class="logo-wrapper">
+      <img src="logo.png" alt="GGBS Logo" onerror="this.src='https://cdn-icons-png.flaticon.com/512/2997/2997322.png'">
+    </div>
+
+    <h1 class="college-title">Gandhi Global Business Studies</h1>
+    <p class="college-subtitle">College Management System • Golanthara, Berhampur</p>
+
+    <h2 class="welcome-text">Welcome Back!</h2>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="username">Username / Student ID</label>
+        <div class="input-wrapper">
+          <input 
+            type="text" 
+            id="username" 
+            class="form-control" 
+            placeholder="e.g. 25P/BCA/089" 
+            required 
+          />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="input-wrapper">
+          <input 
+            type="password" 
+            id="password" 
+            class="form-control" 
+            placeholder="Enter your password" 
+            required 
+          />
+          <button type="button" class="toggle-password" id="togglePwd">Show</button>
+        </div>
+      </div>
+
+      <div class="options-row">
+        <label class="remember-me">
+          <input type="checkbox" id="rememberMe" />
+          <span>Remember me</span>
+        </label>
+        <a href="#" class="forgot-link" id="forgotBtn">Forgot Password?</a>
+      </div>
+
+      <button type="submit" class="btn-login" id="loginBtn">Login to Portal &rarr;</button>
+
+      <div id="statusBox" class="status-msg"></div>
+    </form>
+
+    <p class="footer-copy">&copy; 2026 Gandhi Global Business Studies. All Rights Reserved.</p>
+  </div>
+
+  <!-- =========================================================
+       CLIENT-SIDE AUTHENTICATION & PAGE CONNECTION LOGIC
+       (Also includes an optional Node.js/Express backend snippet below)
+  ========================================================== -->
+  <script>
+    // 1. Registered Student Database (Simulated Backend Records)
+    const STUDENT_DB = [
+      {
+        rollNo: "25P/BCA/089",
+        password: "gourab2005", // Change password as needed
+        name: "Gourab",
+        course: "BCA",
+        dob: "30/08/2005"
+      },
+      {
+        rollNo: "admin",
+        password: "admin123",
+        name: "Administrator",
+        course: "Staff",
+        dob: "01/01/1990"
+      }
+    ];
+
+    // 2. Toggle Show / Hide Password
+    const passwordInput = document.getElementById("password");
+    const togglePwdBtn = document.getElementById("togglePwd");
+
+    togglePwdBtn.addEventListener("click", () => {
+      const isHidden = passwordInput.type === "password";
+      passwordInput.type = isHidden ? "text" : "password";
+      togglePwdBtn.textContent = isHidden ? "Hide" : "Show";
+    });
+
+    // 3. Auto-fill saved Student ID if "Remember me" was previously checked
+    window.addEventListener("DOMContentLoaded", () => {
+      const savedUser = localStorage.getItem("ggbs_remembered_user");
+      if (savedUser) {
+        document.getElementById("username").value = savedUser;
+        document.getElementById("rememberMe").checked = true;
+      }
+    });
+
+    // 4. Handle Login Submission & Redirect to Main Dashboard Page
+    const loginForm = document.getElementById("loginForm");
+    const statusBox = document.getElementById("statusBox");
+    const loginBtn = document.getElementById("loginBtn");
+
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const enteredId = document.getElementById("username").value.trim();
+      const enteredPwd = passwordInput.value;
+      const remember = document.getElementById("rememberMe").checked;
+
+      // Authenticate against simulated backend records
+      const matchedUser = STUDENT_DB.find(
+        (user) => user.rollNo.toLowerCase() === enteredId.toLowerCase() && user.password === enteredPwd
+      );
+
+      if (matchedUser) {
+        // Save session state so dashboard.html knows who logged in
+        sessionStorage.setItem("ggbs_logged_in_user", JSON.stringify(matchedUser));
+
+        if (remember) {
+          localStorage.setItem("ggbs_remembered_user", matchedUser.rollNo);
+        } else {
+          localStorage.removeItem("ggbs_remembered_user");
+        }
+
+        statusBox.className = "status-msg success";
+        statusBox.textContent = `Welcome, ${matchedUser.name}! Redirecting to Student Dashboard...`;
+        loginBtn.disabled = true;
+        loginBtn.textContent = "Loading Portal...";
+
+        // Connect to your main dashboard page
+        setTimeout(() => {
+          window.location.href = "index.html";
+        }, 900);
+      } else {
+        statusBox.className = "status-msg error";
+        statusBox.textContent = "Invalid Student ID or Password. Try ID: 25P/BCA/089 | Pass: gourab2005";
+      }
+    });
+
+    // 5. Forgot Password Helper
+    document.getElementById("forgotBtn").addEventListener("click", (e) => {
+      e.preventDefault();
+      statusBox.className = "status-msg success";
+      statusBox.textContent = "Default Demo Login — ID: 25P/BCA/089 | Password: gourab2005";
+    });
+  </script>
+</body>
+</html>

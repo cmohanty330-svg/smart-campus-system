@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hostel Portal | Gandhi Global Business Studies</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    :root {
+      --navy-dark: #10324f;
+      --navy-card: #1b4367;
+      --sky-blue: #1992d4;
+      --sky-blue-hover: #147bb5;
+      --bg-gray: #eef2f6;
+      --border-color: #dce3ea;
+      --text-dark: #1e293b;
+      --text-muted: #64748b;
+      --maroon: #b91c1c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-gray);
+      color: var(--text-dark);
+      min-height: 100vh;
+    }
+
+    /* Top Header Bar */
+    .top-navbar {
+      background-color: #ffffff;
+      height: 58px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .dashboard-btn {
+      background-color: var(--sky-blue);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s;
+    }
+
+    .dashboard-btn:hover {
+      background-color: var(--sky-blue-hover);
+    }
+
+    .college-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .college-logo-img {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid #e2e8f0;
+    }
+
+    .college-title {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .college-title strong {
+      font-size: 13.5px;
+      color: #0b2239;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .college-title span {
+      font-size: 10.5px;
+      color: var(--maroon);
+      font-weight: 700;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-student-info {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #334155;
+      letter-spacing: 0.2px;
+    }
+
+    .nav-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid #cbd5e1;
+    }
+
+    /* Main Container */
+    .page-wrapper {
+      max-width: 1380px;
+      margin: 16px auto;
+      padding: 0 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Dark Navy Hero Banner */
+    .hero-banner {
+      background: linear-gradient(90deg, #0d2c48 0%, #15426b 100%);
+      color: #ffffff;
+      border-radius: 6px;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      box-shadow: 0 2px 6px rgba(13, 44, 72, 0.15);
+    }
+
+    .hero-left h1 {
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 11.5px;
+      color: #cbd5e1;
+    }
+
+    .hero-meta span strong {
+      color: #ffffff;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stat-box {
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 5px;
+      padding: 10px 16px;
+      text-align: center;
+      min-width: 118px;
+    }
+
+    .stat-box .stat-value {
+      font-size: 17px;
+      font-weight: 700;
+      color: #38bdf8;
+      margin-bottom: 2px;
+    }
+
+    .stat-box.active-status .stat-value {
+      color: #4ade80;
+    }
+
+    .stat-box.warden .stat-value {
+      color: #fbbf24;
+    }
+
+    .stat-box .stat-label {
+      font-size: 10px;
+      color: #e2e8f0;
+      font-weight: 500;
+    }
+
+    /* Sub-Navigation Tab Bar */
+    .tab-bar {
+      background-color: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 5px;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s;
+    }
+
+    .tab-btn:hover {
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+
+    .tab-btn.active {
+      background-color: var(--sky-blue);
+      color: #ffffff;
+    }
+
+    /* Main Content Card */
+    .content-card {
+      background-color: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 5px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .card-header {
+      background-color: var(--sky-blue);
+      color: #ffffff;
+      padding: 9px 16px;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Room Info Grid */
+    .room-details-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      padding: 18px;
+    }
+
+    .detail-tile {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 5px;
+      padding: 12px 14px;
+    }
+
+    .detail-tile span {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .detail-tile strong {
+      font-size: 13.5px;
+      color: #0f172a;
+    }
+
+    /* Responsive Table */
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+    }
+
+    th {
+      background-color: #f8fafc;
+      color: #334155;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-align: left;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    td {
+      padding: 13px 16px;
+      font-size: 12px;
+      color: #1e293b;
+      border-bottom: 1px solid #edf2f7;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover {
+      background-color: #f8fafc;
+    }
+
+    .code-cell {
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* Status Badges */
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .badge-approved {
+      background-color: #e0f2fe;
+      color: #0284c7;
+    }
+
+    .badge-pending {
+      background-color: #fef3c7;
+      color: #d97706;
+    }
+
+    .badge-veg {
+      background-color: #dcfce7;
+      color: #15803d;
+    }
+
+    /* Action Buttons */
+    .action-btn {
+      background-color: var(--navy-dark);
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      padding: 6px 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s;
+    }
+
+    .action-btn:hover {
+      background-color: #1e4b73;
+    }
+
+    .action-btn.primary {
+      background-color: var(--sky-blue);
+    }
+
+    .action-btn.primary:hover {
+      background-color: var(--sky-blue-hover);
+    }
+
+    /* Tab Panes */
+    .tab-pane {
+      display: none;
+    }
+
+    .tab-pane.active {
+      display: block;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 16px;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 440px;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-top {
+      background-color: var(--navy-dark);
+      color: #ffffff;
+      padding: 12px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 12.5px;
+    }
+
+    .field-group label {
+      display: block;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+
+    .field-group input,
+    .field-group select,
+    .field-group textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      font-size: 12.5px;
+      font-family: inherit;
+    }
+
+    .modal-bottom {
+      background-color: #f8fafc;
+      padding: 10px 16px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .room-details-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .hero-banner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .nav-student-info {
+        display: none;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .room-details-grid {
+        grid-template-columns: 1fr;
+      }
+      .stat-box {
+        flex: 1;
+        min-width: 95px;
+        padding: 8px 10px;
+      }
+      .college-title strong {
+        font-size: 11.5px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top White Navigation Bar -->
+  <header class="top-navbar">
+    <div class="nav-left">
+      <a href="index.html" class="dashboard-btn">
+        <i class="fa-solid fa-arrow-left"></i> Dashboard
+      </a>
+      <a href="index.html" class="college-brand">
+        <img
+          src="logo.png"
+          alt="Gandhi Global Business Studies Logo"
+          class="college-logo-img"
+          onerror="this.style.display='none'; document.getElementById('ggbsFallbackSvg').style.display='block';"
+        />
+        <svg id="ggbsFallbackSvg" style="display:none; width:42px; height:42px; flex-shrink:0;" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="47" fill="#ffffff" stroke="#081d38" stroke-width="4"/>
+          <path d="M50,18 A32,32 0 1,0 82,50 L62,50 L62,58 L72,58 A22,22 0 1,1 50,28 Z" fill="#f59e0b"/>
+          <circle cx="50" cy="50" r="21" fill="#0ea5e9"/>
+          <ellipse cx="50" cy="50" rx="10" ry="20" fill="none" stroke="#ffffff" stroke-width="2"/>
+          <line x1="30" y1="50" x2="70" y2="50" stroke="#ffffff" stroke-width="2"/>
+          <line x1="33" y1="41" x2="67" y2="41" stroke="#ffffff" stroke-width="1.6"/>
+          <line x1="33" y1="59" x2="67" y2="59" stroke="#ffffff" stroke-width="1.6"/>
+        </svg>
+        <div class="college-title">
+          <strong>GANDHI GLOBAL BUSINESS STUDIES</strong>
+          <span>Golanthara, Berhampur, Ganjam</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="nav-right">
+      <span class="nav-student-info">GOURAB KUMAR KHOSLA (25P/BCA/089)</span>
+      <img
+        src="student.png"
+        alt="Student Avatar"
+        class="nav-avatar"
+      />
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="page-wrapper">
+    <!-- Dark Navy Banner -->
+    <section class="hero-banner">
+      <div class="hero-left">
+        <h1>Hostel Portal — Bachelor of Computer Applications (BCA)</h1>
+        <div class="hero-meta">
+          <span><strong>Student:</strong> Gourab Kumar Khosla</span>
+          <span><strong>College Roll No.:</strong> 25P/BCA/089</span>
+          <span><strong>Hostel Block:</strong> Boys Hostel - Block B</span>
+          <span><strong>Room No.:</strong> B-204 (2-Seater)</span>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-box active-status">
+          <div class="stat-value">Allotted</div>
+          <div class="stat-label">Room Status</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">94.2%</div>
+          <div class="stat-label">Hostel Attendance</div>
+        </div>
+        <div class="stat-box warden">
+          <div class="stat-value">B-204</div>
+          <div class="stat-label">2nd Floor, Bed A</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sub-Navigation Tabs -->
+    <nav class="tab-bar">
+      <div class="tab-group">
+        <button class="tab-btn active" onclick="switchTab('allotment', this)">
+          <i class="fa-solid fa-bed"></i> Room Allotment &amp; Roommates
+        </button>
+        <button class="tab-btn" onclick="switchTab('mess', this)">
+          <i class="fa-solid fa-utensils"></i> Weekly Mess Menu
+        </button>
+        <button class="tab-btn" onclick="switchTab('outpass', this)">
+          <i class="fa-solid fa-door-open"></i> Gate Pass / Leave Log
+        </button>
+        <button class="tab-btn" onclick="switchTab('rules', this)">
+          <i class="fa-solid fa-shield-halved"></i> Hostel Rules &amp; Contacts
+        </button>
+      </div>
+
+      <button class="action-btn primary" onclick="openOutpassModal()">
+        <i class="fa-solid fa-plus"></i> Apply Gate Pass
+      </button>
+    </nav>
+
+    <!-- Tab 1: Room Allotment & Roommates -->
+    <section id="tab-allotment" class="tab-pane active">
+      <div class="content-card" style="margin-bottom: 14px;">
+        <div class="card-header">
+          <span>Hostel Room &amp; Warden Assignment Details</span>
+          <span>Academic Session: 2026</span>
+        </div>
+
+        <div class="room-details-grid">
+          <div class="detail-tile">
+            <span>Hostel Name</span>
+            <strong>GGBS Boys Hostel — Block B</strong>
+          </div>
+          <div class="detail-tile">
+            <span>Room Number &amp; Type</span>
+            <strong>Room B-204 (Double Occupancy)</strong>
+          </div>
+          <div class="detail-tile">
+            <span>Allotted Bed &amp; Furniture</span>
+            <strong>Bed A, Study Table, Chair, Locker</strong>
+          </div>
+          <div class="detail-tile">
+            <span>Resident Warden</span>
+            <strong>R. K. Mohanty (9437021890)</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-card">
+        <div class="card-header">
+          <span>Room B-204 Occupant Details</span>
+          <span>2nd Floor — East Wing</span>
+        </div>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Bed No.</th>
+                <th>Student Name</th>
+                <th>Roll No.</th>
+                <th>Course &amp; Semester</th>
+                <th>Contact Number</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="code-cell">BED-A</td>
+                <td>GOURAB KUMAR KHOSLA</td>
+                <td>25P/BCA/089</td>
+                <td>BCA — 2nd Semester (Section - M)</td>
+                <td>6370107565</td>
+                <td><span class="badge badge-approved">Active Resident</span></td>
+              </tr>
+              <tr>
+                <td class="code-cell">BED-B</td>
+                <td>CHANDAN MOHANTY</td>
+                <td>25P/BCA/064</td>
+                <td>BCA — 2nd Semester (Section - M)</td>
+                <td>9861245780</td>
+                <td><span class="badge badge-approved">Active Resident</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Weekly Mess Menu -->
+    <section id="tab-mess" class="tab-pane">
+      <div class="content-card">
+        <div class="card-header">
+          <span>GGBS Central Hostel Mess — Weekly Schedule</span>
+          <span>Breakfast: 7:45 AM | Lunch: 1:00 PM | Dinner: 8:15 PM</span>
+        </div>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Day</th>
+                <th>Breakfast</th>
+                <th>Lunch</th>
+                <th>Evening Snacks</th>
+                <th>Dinner</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="code-cell">Monday</td>
+                <td>Idli, Sambar, Coconut Chutney</td>
+                <td>Steamed Rice, Dal Tadka, Aloo Gobhi, Salad</td>
+                <td>Tea / Sprouts Chaat</td>
+                <td>Chapati, Paneer Butter Masala, Jeera Rice</td>
+              </tr>
+              <tr>
+                <td class="code-cell">Tuesday</td>
+                <td>Poha, Boiled Chana, Tea</td>
+                <td>Rice, Rajma Masala, Mix Veg, Curd</td>
+                <td>Biscuits &amp; Coffee</td>
+                <td>Chapati, Soya Chunks Curry, Dal Fry</td>
+              </tr>
+              <tr>
+                <td class="code-cell">Wednesday</td>
+                <td>Upma, Ghuguni, Chutney</td>
+                <td>Rice, Dal, Egg Curry / Matar Paneer</td>
+                <td>Samosa &amp; Tea</td>
+                <td>Chapati, Chana Masala, Kheer</td>
+              </tr>
+              <tr>
+                <td class="code-cell">Thursday</td>
+                <td>Aloo Paratha, Curd, Pickle</td>
+                <td>Rice, Dalma, Bhindi Fry, Papad</td>
+                <td>Roasted Peanuts &amp; Tea</td>
+                <td>Chapati, Kadhai Paneer, Veg Pulao</td>
+              </tr>
+              <tr>
+                <td class="code-cell">Friday</td>
+                <td>Chole Bhature / Puri Sabzi</td>
+                <td>Rice, Dal, Fish Curry / Mushroom Masala</td>
+                <td>Bread Pakora &amp; Tea</td>
+                <td>Chapati, Dal Makhani, Rice</td>
+              </tr>
+              <tr>
+                <td class="code-cell">Saturday</td>
+                <td>Masala Dosa, Sambar</td>
+                <td>Veg Biryani, Raita, Papad</td>
+                <td>Tea &amp; Mixture</td>
+                <td>Chapati, Aloo Matar, Dal</td>
+              </tr>
+              <tr>
+                <td class="code-cell">Sunday</td>
+                <td>Puri, Aloo Dum, Tea</td>
+                <td>Special Rice, Dal, Chicken / Paneer Do Pyaza</td>
+                <td>Fruit Bowl / Tea</td>
+                <td>Chapati, Mix Veg, Gulab Jamun</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Gate Pass / Leave Log -->
+    <section id="tab-outpass" class="tab-pane">
+      <div class="content-card">
+        <div class="card-header">
+          <span>Student Outpass &amp; Home Leave Records</span>
+          <span>Academic Session: 2026</span>
+        </div>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Pass ID</th>
+                <th>Leave Type</th>
+                <th>Out Date &amp; Time</th>
+                <th>Return Date &amp; Time</th>
+                <th>Reason</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="outpassRows">
+              <tr>
+                <td class="code-cell">GP-2026-118</td>
+                <td>Home Visit</td>
+                <td>06/11/2026 (04:30 PM)</td>
+                <td>08/11/2026 (06:00 PM)</td>
+                <td>Weekend family visit to home</td>
+                <td><span class="badge badge-approved">Approved</span></td>
+              </tr>
+              <tr>
+                <td class="code-cell">GP-2026-094</td>
+                <td>Day Outpass</td>
+                <td>18/10/2026 (10:00 AM)</td>
+                <td>18/10/2026 (05:30 PM)</td>
+                <td>Berhampur market &amp; personal work</td>
+                <td><span class="badge badge-approved">Approved</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 4: Rules & Contacts -->
+    <section id="tab-rules" class="tab-pane">
+      <div class="content-card">
+        <div class="card-header">
+          <span>Hostel Guidelines &amp; Emergency Contacts</span>
+          <span>Gandhi Global Business Studies, Golanthara</span>
+        </div>
+        <div style="padding: 18px; font-size: 12.5px; color: #334155; line-height: 1.75;">
+          <p><strong>1. Night Roll Call &amp; Gate Timing:</strong> All boarders must report inside the hostel premises by <strong>08:30 PM</strong> daily for biometric attendance.</p>
+          <p><strong>2. Outpass Requirement:</strong> Leaving campus overnight requires an approved digital Gate Pass from the Resident Warden prior to departure.</p>
+          <p><strong>3. Mess &amp; Hygiene:</strong> Maintain cleanliness in Room B-204 and dining halls; electrical heaters and high-wattage appliances are prohibited inside rooms.</p>
+          <p><strong>4. 24x7 Hostel Helpdesk &amp; Medical Desk:</strong> Chief Warden Office — +91 94370-21890 | Campus Security Gate — +91 680-2492100.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Apply Gate Pass Modal -->
+  <div class="modal-overlay" id="outpassModal">
+    <div class="modal-card">
+      <div class="modal-top">
+        <span>Apply Hostel Gate Pass — GGBS</span>
+        <span style="cursor:pointer;" onclick="closeOutpassModal()">&times;</span>
+      </div>
+      <div class="modal-body">
+        <div class="field-group">
+          <label>Student &amp; Room</label>
+          <input type="text" value="GOURAB KUMAR KHOSLA (25P/BCA/089) — Room B-204" readonly />
+        </div>
+        <div class="field-group">
+          <label>Pass Type</label>
+          <select id="passType">
+            <option value="Day Outpass">Day Outpass (Same Day Return)</option>
+            <option value="Home Visit">Home Visit (Overnight Leave)</option>
+            <option value="Medical Leave">Medical Leave</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label>Departure Date &amp; Time</label>
+          <input type="text" id="outTime" value="19/12/2026 (04:00 PM)" />
+        </div>
+        <div class="field-group">
+          <label>Expected Return Date &amp; Time</label>
+          <input type="text" id="inTime" value="21/12/2026 (06:00 PM)" />
+        </div>
+        <div class="field-group">
+          <label>Reason for Leave</label>
+          <textarea id="leaveReason" rows="2" placeholder="Enter reason for outpass...">Weekend home visit</textarea>
+        </div>
+      </div>
+      <div class="modal-bottom">
+        <button class="action-btn" style="background:#64748b;" onclick="closeOutpassModal()">Cancel</button>
+        <button class="action-btn primary" onclick="submitOutpass()">
+          <i class="fa-solid fa-paper-plane"></i> Submit Request
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function switchTab(tabName, btn) {
+      document.querySelectorAll(".tab-pane").forEach((pane) => pane.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      document.getElementById("tab-" + tabName).classList.add("active");
+      btn.classList.add("active");
+    }
+
+    function openOutpassModal() {
+      document.getElementById("outpassModal").style.display = "flex";
+    }
+
+    function closeOutpassModal() {
+      document.getElementById("outpassModal").style.display = "none";
+    }
+
+    function submitOutpass() {
+      const type = document.getElementById("passType").value;
+      const outTime = document.getElementById("outTime").value.trim();
+      const inTime = document.getElementById("inTime").value.trim();
+      const reason = document.getElementById("leaveReason").value.trim() || "Personal visit";
+
+      const passId = "GP-2026-" + Math.floor(120 + Math.random() * 800);
+      const tbody = document.getElementById("outpassRows");
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td class="code-cell">${passId}</td>
+        <td>${type}</td>
+        <td>${outTime}</td>
+        <td>${inTime}</td>
+        <td>${reason}</td>
+        <td><span class="badge badge-pending">Pending Warden</span></td>
+      `;
+      tbody.prepend(tr);
+
+      closeOutpassModal();
+      // Switch to Gate Pass tab automatically so the user sees the new entry
+      const outpassTabBtn = document.querySelectorAll(".tab-btn")[2];
+      switchTab("outpass", outpassTabBtn);
+      alert(`Gate Pass request (${passId}) submitted to Resident Warden!`);
+    }
+  </script>
+</body>
+</html>

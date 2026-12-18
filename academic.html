@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academics | Gandhi Global Business Studies</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f0f2f5;
+      color: #333;
+      font-size: 13px;
+    }
+
+    /* Top Navigation Bar */
+    .navbar {
+      background-color: #ffffff;
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 20px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .back-btn {
+      background-color: #1976d2;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s;
+    }
+
+    .back-btn:hover {
+      background-color: #125699;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand img {
+      height: 42px;
+      width: 42px;
+      object-fit: contain;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 14px;
+      color: #0d2b52;
+      text-transform: uppercase;
+    }
+
+    .brand-subtitle {
+      font-size: 10px;
+      color: #c62828;
+      font-weight: 600;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .user-profile-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 12px;
+      color: #444;
+    }
+
+    .user-avatar-sm {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid #1976d2;
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 1360px;
+      margin: 16px auto;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Student Academic Banner */
+    .academic-banner {
+      background: linear-gradient(135deg, #0d2b52 0%, #0077c2 100%);
+      color: #ffffff;
+      border-radius: 6px;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .banner-info h1 {
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+
+    .banner-meta {
+      font-size: 12px;
+      opacity: 0.92;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .banner-stats {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.14);
+      padding: 8px 14px;
+      border-radius: 5px;
+      text-align: center;
+      min-width: 95px;
+    }
+
+    .stat-value {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffb74d;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      opacity: 0.9;
+    }
+
+    /* Navigation Tabs */
+    .tabs-bar {
+      display: flex;
+      gap: 8px;
+      background: #ffffff;
+      padding: 8px;
+      border-radius: 6px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 12px;
+      color: #555;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover {
+      background-color: #e3f2fd;
+      color: #1976d2;
+    }
+
+    .tab-btn.active {
+      background-color: #1976d2;
+      color: #ffffff;
+    }
+
+    /* Tab Panels */
+    .tab-panel {
+      display: none;
+      background: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .panel-header {
+      background-color: #1976d2;
+      color: #ffffff;
+      padding: 10px 16px;
+      font-weight: 600;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .panel-body {
+      padding: 16px;
+    }
+
+    /* Responsive Table Wrapper */
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid #eceff1;
+      font-size: 12px;
+    }
+
+    th {
+      background-color: #f4f7fa;
+      color: #0d2b52;
+      font-weight: 700;
+    }
+
+    tr:hover {
+      background-color: #f9fbfd;
+    }
+
+    /* Badges & Progress Bars */
+    .badge {
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      display: inline-block;
+    }
+
+    .badge-core {
+      background-color: #e3f2fd;
+      color: #1565c0;
+    }
+
+    .badge-lab {
+      background-color: #fff3e0;
+      color: #ef6c00;
+    }
+
+    .badge-good {
+      background-color: #e8f5e9;
+      color: #2e7d32;
+    }
+
+    .badge-warn {
+      background-color: #ffebee;
+      color: #c62828;
+    }
+
+    .progress-wrap {
+      width: 120px;
+      background: #e0e0e0;
+      border-radius: 10px;
+      height: 8px;
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #2e7d32;
+    }
+
+    .progress-fill.warn {
+      background: #ef6c00;
+    }
+
+    .download-btn {
+      background-color: #0d2b52;
+      color: #ffffff;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 3px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .download-btn:hover {
+      background-color: #1976d2;
+    }
+
+    @media (max-width: 640px) {
+      .brand-title {
+        font-size: 12px;
+      }
+      .user-profile-pill span {
+        display: none;
+      }
+      .academic-banner {
+        padding: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navbar -->
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="index.html" class="back-btn">← Dashboard</a>
+      <a href="index.html"></a>
+      <div class="brand">
+        <img src="logo.png" alt="Gandhi Global Business Studies Logo" />
+        <div class="brand-text">
+          <span class="brand-title">Gandhi Global Business Studies</span>
+          <span class="brand-subtitle">Golanthara, Berhampur, Ganjam</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-right">
+      <div class="user-profile-pill">
+        <span>GOURAB KUMAR KHOSLA (25P/BCA/089)</span>
+        <img src="student.png" alt="Gourab Kumar Khosla" class="user-avatar-sm" />
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="container">
+
+    <!-- Student Academic Summary Banner -->
+    <section class="academic-banner">
+      <div class="banner-info">
+        <h1>Academic Portal — Bachelor of Computer Applications (BCA)</h1>
+        <div class="banner-meta">
+          <span><strong>Student:</strong> Gourab Kumar Khosla</span>
+          <span><strong>College Roll No:</strong> 25P/BCA/089</span>
+          <span><strong>Semester:</strong> 2nd Semester</span>
+          <span><strong>Section:</strong> SECTION - M</span>
+        </div>
+      </div>
+
+      <div class="banner-stats">
+        <div class="stat-pill">
+          <div class="stat-value">86.4%</div>
+          <div class="stat-label">Overall Attendance</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-value">6</div>
+          <div class="stat-label">Registered Subjects</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-value">8.45</div>
+          <div class="stat-label">Current SGPA</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Navigation Tabs -->
+    <nav class="tabs-bar" role="tablist">
+      <button class="tab-btn active" onclick="openTab(event, 'subjects')">📚 Subjects &amp; Syllabus</button>
+      <button class="tab-btn" onclick="openTab(event, 'timetable')">🗓️ Class Timetable</button>
+      <button class="tab-btn" onclick="openTab(event, 'attendance')">📊 Attendance Record</button>
+      <button class="tab-btn" onclick="openTab(event, 'marks')">📝 Internal Assessment</button>
+    </nav>
+
+    <!-- Tab 1: Subjects & Syllabus -->
+    <section id="subjects" class="tab-panel active">
+      <div class="panel-header">
+        <span>Registered BCA Subjects &amp; Faculty Mapping</span>
+        <span>Academic Session: 2026</span>
+      </div>
+      <div class="panel-body">
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Subject Code</th>
+                <th>Subject Name</th>
+                <th>Type</th>
+                <th>Credits</th>
+                <th>Assigned Faculty</th>
+                <th>Syllabus / Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>BCA-201</strong></td>
+                <td>PROBABILITY,STATISTICS</td>
+                <td><span class="badge badge-core">Theory</span></td>
+                <td>4</td>
+                <td>PROF.MANASWINI/DEPPAK</td>
+                <td><button class="download-btn" onclick="alert('Downloading BCA-201 Operating Systems Syllabus PDF...')">Download PDF</button></td>
+              </tr>
+              <tr>
+                <td><strong>BCA-202</strong></td>
+                <td>DATA BASE MANAGEMENT SYSTEM(DBMS)</td>
+                <td><span class="badge badge-core">Theory</span></td>
+                <td>4</td>
+                <td>PROF.CHITTARANJAN</td>
+                <td><button class="download-btn" onclick="alert('Downloading BCA-202 Data Structures Syllabus PDF...')">Download PDF</button></td>
+              </tr>
+              <tr>
+                <td><strong>BCA-203</strong></td>
+                <td>PYTHON PROGRAMMING</td>
+                <td><span class="badge badge-core">Theory</span></td>
+                <td>4</td>
+                <td>PROF.ALISHA PANDA</td>
+                <td><button class="download-btn" onclick="alert('Downloading BCA-203 DBMS Syllabus PDF...')">Download PDF</button></td>
+              </tr>
+              <tr>
+                <td><strong>BCA-204</strong></td>
+                <td>SOFTWARE ENGINEERING</td>
+                <td><span class="badge badge-core">Theory</span></td>
+                <td>3</td>
+                <td>PROF.LOVLIN PRADHAN</td>
+                <td><button class="download-btn" onclick="alert('Downloading BCA-204 Web Technology Syllabus PDF...')">Download PDF</button></td>
+              </tr>
+              <tr>
+                <td><strong>BCA-205P</strong></td>
+                <td>PYTHON &amp;PE LAB</td>
+                <td><span class="badge badge-lab">Practical</span></td>
+                <td>2</td>
+                <td>PROF.ALISHA PANDA</td>
+                <td><button class="download-btn" onclick="alert('Downloading BCA-205P Lab Manual...')">Lab Manual</button></td>
+              </tr>
+              <tr>
+                <td><strong>BCA-206P</strong></td>
+                <td>DBMS Lab</td>
+                <td><span class="badge badge-lab">Practical</span></td>
+                <td>2</td>
+                <td>PROF .CHITAARANJANProf</td>
+                <td><button class="download-btn" onclick="alert('Downloading BCA-206P Lab Manual...')">Lab Manual</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Weekly Timetable -->
+    <section id="timetable" class="tab-panel">
+      <div class="panel-header">
+        <span>Weekly Class Schedule (Section - M)</span>
+        <span>Room No: BCA Block - 204</span>
+      </div>
+      <div class="panel-body">
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Day</th>
+                <th>09:30 - 10:30</th>
+                <th>10:30 - 11:30</th>
+                <th>11:45 - 12:45</th>
+                <th>01:30 - 03:30 (Lab / Tutorial)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Monday</strong></td>
+                <td>PROBABILITY,STATISTICS</td>
+                <td>PYTHON</td>
+                <td>DBMS</td>
+                <td>SWOFTARE ENGINEERING &amp; DBMS LAB (Lab-1)</td>
+              </tr>
+              <tr>
+                <td><strong>Tuesday</strong></td>
+                <td>PROFESSIONAL ELECTIVE</td>
+                <td>PYTHON</td>
+                <td>SOFTWARE ENGINEERING</td>
+                <td>DBMS &amp; PYTHON LAB (Lab-2)</td>
+              </tr>
+              <tr>
+                <td><strong>Wednesday</strong></td>
+                <td>DBMS</td>
+                <td>PYTHON</td>
+                <td>SOFTWARE ENGINEERING</td>
+                <td>Library / Remedial Class</td>
+              </tr>
+              <tr>
+                <td><strong>Thursday</strong></td>
+                <td>SOFTWARE ENGINEERING</td>
+                <td>DBMS</td>
+                <td>PROBABILITY,STATISTICS</td>
+                <td>PYTHON &amp; PYTHON LAB (Lab-1)</td>
+              </tr>
+              <tr>
+                <td><strong>Friday</strong></td>
+                <td>PYTHON</td>
+                <td>PROBABILITY,STATISTICS</td>
+                <td>DBMS</td>
+                <td>Coding Club &amp; Seminar</td>
+              </tr>
+              <tr>
+                <td><strong>Saturday</strong></td>
+                <td>PROBABILITY,STATISTICS</td>
+                <td>Mentoring Session</td>
+                <td>Internal Quiz / Test</td>
+                <td>—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Attendance Record -->
+    <section id="attendance" class="tab-panel">
+      <div class="panel-header">
+        <span>Subject-Wise Attendance Summary</span>
+        <span>Minimum Required: 75%</span>
+      </div>
+      <div class="panel-body">
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Subject</th>
+                <th>Classes Held</th>
+                <th>Classes Attended</th>
+                <th>Percentage</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>PYTHON PROGRAMMING</td>
+                <td>36</td>
+                <td>32</td>
+                <td>
+                  <div class="progress-wrap"><div class="progress-fill" style="width: 88.9%;"></div></div>
+                  <strong>88.9%</strong>
+                </td>
+                <td><span class="badge badge-good">Eligible</span></td>
+              </tr>
+              <tr>
+                <td>DATA BASE MANAGEMENT SYSTEM</td>
+                <td>35</td>
+                <td>30</td>
+                <td>
+                  <div class="progress-wrap"><div class="progress-fill" style="width: 85.7%;"></div></div>
+                  <strong>85.7%</strong>
+                </td>
+                <td><span class="badge badge-good">Eligible</span></td>
+              </tr>
+              <tr>
+                <td>PROBABILITY,STATISTICS</td>
+                <td>32</td>
+                <td>28</td>
+                <td>
+                  <div class="progress-wrap"><div class="progress-fill" style="width: 87.5%;"></div></div>
+                  <strong>87.5%</strong>
+                </td>
+                <td><span class="badge badge-good">Eligible</span></td>
+              </tr>
+              <tr>
+                <td>PROFESSIONAL ELECTIVE</td>
+                <td>30</td>
+                <td>24</td>
+                <td>
+                  <div class="progress-wrap"><div class="progress-fill warn" style="width: 80%;"></div></div>
+                  <strong>80.0%</strong>
+                </td>
+                <td><span class="badge badge-good">Eligible</span></td>
+              </tr>
+              <tr>
+                <td>Practical Labs (Combined)</td>
+                <td>20</td>
+                <td>18</td>
+                <td>
+                  <div class="progress-wrap"><div class="progress-fill" style="width: 90%;"></div></div>
+                  <strong>90.0%</strong>
+                </td>
+                <td><span class="badge badge-good">Eligible</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 4: Internal Assessment Marks -->
+    <section id="marks" class="tab-panel">
+      <div class="panel-header">
+        <span>Internal Assessment &amp; Sessional Marks</span>
+        <span>Roll No: 25P/BCA/089</span>
+      </div>
+      <div class="panel-body">
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Subject Code</th>
+                <th>Subject Name</th>
+                <th>Internal 1 (20)</th>
+                <th>Internal 2 (20)</th>
+                <th>Assignment (10)</th>
+                <th>Total (50)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>BCA-201</td>
+                <td>PROBANLITY,STATISTICS</td>
+                <td>17</td>
+                <td>18</td>
+                <td>9</td>
+                <td><strong>44 / 50</strong></td>
+              </tr>
+              <tr>
+                <td>BCA-202</td>
+                <td>PYTHON</td>
+                <td>16</td>
+                <td>17</td>
+                <td>9</td>
+                <td><strong>42 / 50</strong></td>
+              </tr>
+              <tr>
+                <td>BCA-203</td>
+                <td>DATA BASE MANAGEMENT SYSTEM</td>
+                <td>18</td>
+                <td>17</td>
+                <td>10</td>
+                <td><strong>45 / 50</strong></td>
+              </tr>
+              <tr>
+                <td>BCA-204</td>
+                <td>SOFTWARE ENGINEERING</td>
+                <td>19</td>
+                <td>18</td>
+                <td>10</td>
+                <td><strong>47 / 50</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    function openTab(evt, tabId) {
+      const panels = document.querySelectorAll('.tab-panel');
+      panels.forEach(panel => panel.classList.remove('active'));
+
+      const buttons = document.querySelectorAll('.tab-btn');
+      buttons.forEach(btn => btn.classList.remove('active'));
+
+      document.getElementById(tabId).classList.add('active');
+      evt.currentTarget.classList.add('active');
+    }
+  </script>
+
+</body>
+</html>

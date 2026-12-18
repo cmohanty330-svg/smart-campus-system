@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>smart campus system</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f0f2f5;
+      color: #333;
+      font-size: 13px;
+    }
+
+    /* Top Navigation Bar */
+    .navbar {
+      background-color: #ffffff;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .menu-btn {
+      background-color: #1e88e5;
+      color: white;
+      border: none;
+      padding: 8px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand img {
+      height: 44px;
+      width: 44px;
+      object-fit: contain;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 15px;
+      color: #0d2b52;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+    .brand-subtitle {
+      font-size: 10px;
+      color: #c62828;
+      font-weight: 600;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav-icon {
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .user-profile-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 12px;
+      color: #444;
+    }
+
+    .user-avatar-sm {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid #1976d2;
+    }
+
+    /* Main Grid Container */
+    .dashboard-container {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 16px;
+      padding: 16px;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    /* Left Profile Sidebar */
+    .profile-card {
+      background-color: #ffffff;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .profile-header {
+      background: linear-gradient(135deg, #1b6ca8 0%, #278ea5 100%);
+      color: white;
+      text-align: center;
+      padding: 20px 15px 15px;
+    }
+
+    .profile-photo {
+      width: 85px;
+      height: 95px;
+      background-color: #e0e0e0;
+      border: 2px solid #ffffff;
+      border-radius: 4px;
+      margin: 0 auto 10px;
+      overflow: hidden;
+    }
+
+    .profile-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .student-name {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .student-id {
+      font-size: 12px;
+      margin: 4px 0 8px;
+      opacity: 0.9;
+    }
+
+    .contact-info {
+      font-size: 11px;
+      line-height: 1.6;
+      opacity: 0.95;
+    }
+
+    .update-btn {
+      margin-top: 10px;
+      background-color: #4caf50;
+      color: white;
+      border: none;
+      padding: 5px 12px;
+      border-radius: 3px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .profile-details {
+      padding: 12px 16px;
+    }
+
+    .detail-row {
+      display: flex;
+      padding: 7px 0;
+      border-bottom: 1px solid #f1f1f1;
+      font-size: 12px;
+    }
+
+    .detail-label {
+      width: 130px;
+      font-weight: 600;
+      color: #444;
+      flex-shrink: 0;
+    }
+
+    .detail-value {
+      color: #666;
+    }
+
+    /* Right Workspace Area */
+    .main-content {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Quick Modules Grid */
+    .modules-wrapper {
+      background: linear-gradient(180deg, #0077c2 0%, #0095d9 100%);
+      border-radius: 4px;
+      padding: 18px;
+      position: relative;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    }
+
+    .search-bar-box {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 14px;
+    }
+
+    .search-input {
+      background: #ffffff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 3px;
+      font-size: 12px;
+      width: 200px;
+      outline: none;
+    }
+
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 20px 10px;
+      text-align: center;
+      padding: 10px 0;
+    }
+
+    .module-item {
+      color: #ffffff;
+      text-decoration: none;
+      display: block;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .module-item:hover {
+      transform: translateY(-2px);
+    }
+
+    .module-icon {
+      width: 46px;
+      height: 46px;
+      background-color: rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      margin: 0 auto 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .module-label {
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    /* Lower Info Widgets Grid */
+    .widgets-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .widget-card {
+      background-color: #ffffff;
+      border-radius: 4px;
+      border: 1px solid #dce1e7;
+      display: flex;
+      flex-direction: column;
+      min-height: 155px;
+    }
+
+    .widget-header {
+      background-color: #1976d2;
+      color: #ffffff;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .widget-body {
+      padding: 12px;
+      flex: 1;
+      font-size: 12px;
+      color: #555;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .news-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .news-thumb {
+      width: 45px;
+      height: 45px;
+      background-color: #e8eef5;
+      border: 1px solid #cfd8dc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .news-title {
+      color: #1976d2;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .news-date {
+      font-size: 11px;
+      color: #888;
+    }
+
+    .more-link {
+      text-align: right;
+      font-size: 11px;
+      color: #1976d2;
+      text-decoration: none;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 960px) {
+      .dashboard-container {
+        grid-template-columns: 1fr;
+      }
+      .modules-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .widgets-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navbar -->
+  <header class="navbar">
+    <div class="nav-left">
+      <button class="menu-btn">☰</button>
+      <div class="brand">
+        <img src="logo.png" alt="Gandhi Global Business Studies Logo" />
+        <div class="brand-text">
+          <span class="brand-title">Gandhi Global Business Studies</span>
+          <span class="brand-subtitle">Golanthara, Berhampur, Ganjam</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-right">
+      <span class="nav-icon" title="Notifications">🔔</span>
+      <span class="nav-icon" title="Messages">✉️</span>
+      <span class="nav-icon" title="Home">🏠</span>
+      <div class="user-profile-pill">
+        <span>GOURAB KUMAR KHOSLA</span>
+        <img src="student.png" alt="Gourab Kumar Khosla" class="user-avatar-sm" />
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Dashboard Content -->
+  <div class="dashboard-container">
+
+    <!-- Left Student Profile Column -->
+    <aside class="profile-card">
+      <div class="profile-header">
+        <div class="profile-photo">
+          <img src="student.png" alt="Gourab Kumar Khosla" />
+        </div>
+        <div class="student-name">GOURAB KUMAR KHOSLA</div>
+        <div class="student-id">24030295</div>
+        <div class="contact-info">
+          ✉️ gouravkhosla52@gmail.com<br />
+          📞 6370107565
+        </div>
+        <button class="update-btn">Update Contact Information</button>
+      </div>
+
+      <div class="profile-details">
+        <div class="detail-row">
+          <span class="detail-label">Father Name :</span>
+          <span class="detail-value">DILIP KUMAR KHOSLA</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Mother Name :</span>
+          <span class="detail-value">RESHMA KHOSLA</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">D.O.B :</span>
+          <span class="detail-value">30/08/2005</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">College :</span>
+          <span class="detail-value">Gandhi Global Business Studies</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Course :</span>
+          <span class="detail-value">BCA</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Specialization :</span>
+          <span class="detail-value">Computer Applications</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Year/Sem :</span>
+          <span class="detail-value">2</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Branch :</span>
+          <span class="detail-value">Computer Application</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Section :</span>
+          <span class="detail-value">SECTION - A</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">College Roll No :</span>
+          <span class="detail-value">25P/BCA/089</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Enroll No. :</span>
+          <span class="detail-value">QU2403301290</span>
+        </div>
+        
+      </div>
+    </aside>
+
+    <!-- Right Workspace Column -->
+    <main class="main-content">
+
+      <!-- Blue App Modules Panel -->
+      <section class="modules-wrapper">
+        <div class="search-bar-box">
+          <input type="text" class="search-input" id="moduleSearch" placeholder="Search Modules..." onkeyup="filterModules()" />
+        </div>
+
+        <div class="modules-grid" id="modulesGrid">
+          <!-- Connected to academic.html -->
+          <a href="academic.html" class="module-item">
+            <div class="module-icon">🎓</div>
+            <div class="module-label">Academic</div>
+          </a>
+
+          <a href="fees.html" class="module-item">
+    
+            <div class="module-icon">💰</div>
+            <div class="module-label">Fee</div>
+          </a>
+
+          <a href="circular.html" class="module-item">
+            <div class="module-icon">📢</div>
+            <div class="module-label">Circular</div>
+          </a>
+
+          <a href="library.html" class="module-item">
+            <div class="module-icon">📚</div>
+            <div class="module-label">Library</div>
+          </a>
+
+          <a href="exam.html" class="module-item">
+            <div class="module-icon">📝</div>
+            <div class="module-label">Exam</div>
+          </a>
+
+          <a href="attandance.html" class="module-item">
+            <div class="module-icon">📅</div>
+            <div class="module-label">Attendance</div>
+          </a>
+
+          <a href="hostel.html" class="module-item">
+            <div class="module-icon">🏨</div>
+            <div class="module-label">Hostel</div>
+          </a>
+
+          <a href="help.html" class="module-item">
+            <div class="module-icon">🎧</div>
+            <div class="module-label">Help Desk</div>
+          </a>
+
+          <a href="faculty.html" class="module-item">
+            <div class="module-icon">👨‍🏫</div>
+            <div class="module-label">FACULTYS</div>
+          </a>
+
+          <a href="place.html" class="module-item">
+            <div class="module-icon">💼</div>
+            <div class="module-label">Placement</div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Bottom 6 Information Cards -->
+      <section class="widgets-grid">
+        <div class="widget-card">
+          <div class="widget-header">🔗 Other Services</div>
+          <div class="widget-body">
+            <span>Student Mentor &amp; Grievance Cell</span>
+          </div>
+        </div>
+
+        <div class="widget-card">
+          <div class="widget-header">📌 Circular Notices</div>
+          <div class="widget-body">
+            <div>11/12/2026</div>
+            <a href="#" class="more-link">More..</a>
+          </div>
+        </div>
+
+        <div class="widget-card">
+          <div class="widget-header">📘 Manual</div>
+          <div class="widget-body">
+            <span>BCA Student ERP User Manual</span>
+          </div>
+        </div>
+
+        <div class="widget-card">
+          <div class="widget-header">📰 News</div>
+          <div class="widget-body">
+            <div class="news-item">
+              <div class="news-thumb">🏢</div>
+              <div>
+                <div class="news-title">Placement Drive EAPRO Global Limited</div>
+                <div class="news-date">31/01/2022<br />Training and Placement</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="widget-card">
+          <div class="widget-header">📊 Results</div>
+          <div class="widget-body">
+            <span>Check BCA semester exam results here.</span>
+          </div>
+        </div>
+
+        <div class="widget-card">
+          <div class="widget-header">🔄 Today's Substitution</div>
+          <div class="widget-body">
+            <span>No class substitutions today.</span>
+            <a href="#" class="more-link">More..</a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    function filterModules() {
+      const query = document.getElementById('moduleSearch').value.toLowerCase();
+      const items = document.querySelectorAll('#modulesGrid .module-item');
+      items.forEach(item => {
+        const label = item.querySelector('.module-label').textContent.toLowerCase();
+        item.style.display = label.includes(query) ? 'block' : 'none';
+      });
+    }
+  </script>
+
+</body>
+</html>
